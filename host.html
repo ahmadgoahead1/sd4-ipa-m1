@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layar Guru · Kuis IPAS Kelas 4</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="deco"></div>
+
+<div class="host-top">
+  <button class="icon-btn" id="btn-mute" title="Suara (M)">🔊</button>
+  <button class="icon-btn" id="btn-full" title="Layar penuh (F)">⛶</button>
+  <a class="icon-btn" href="index.html" title="Kembali ke beranda" style="text-decoration:none">⌂</a>
+</div>
+
+<!-- LOBI -->
+<section class="screen active" id="lobby">
+  <div class="lobby-head">
+    <div class="mascot-wrap" id="lobby-mascot"></div>
+    <div>
+      <h1 id="game-title">Kuis</h1>
+      <div class="sub" id="game-sub"></div>
+    </div>
+  </div>
+
+  <div class="join-card">
+    <div class="qr" id="qr"></div>
+    <div>
+      <div class="step">1. Buka di HP (atau pindai QR):</div>
+      <div class="url" id="join-url">…</div>
+      <div class="step" style="margin-top:10px">2. Masukkan PIN permainan, nama, dan pilih avatar.</div>
+      <div class="net-status wait" id="net-status">Menyiapkan ruang permainan…</div>
+    </div>
+    <div>
+      <div class="pin-label">PIN</div>
+      <div class="pin" id="pin">······</div>
+    </div>
+  </div>
+
+  <div class="players" id="players"><div class="empty-hint">Menunggu pemain bergabung… 👀</div></div>
+  <div class="team-preview" id="team-preview"></div>
+
+  <div class="lobby-foot">
+    <span class="count" id="player-count">0 pemain</span>
+    <label class="toggle" title="Tanpa HP: kelas dibagi beberapa tim, guru menandai tim yang benar"><input type="checkbox" id="opt-team"> Mode Tim (tanpa HP)</label>
+    <div class="team-setup">
+      <span style="font-weight:900">Jumlah tim:</span>
+      <input type="number" id="team-n" min="2" max="6" value="4" style="width:80px">
+    </div>
+    <label class="toggle" title="Layar berpindah sendiri setelah jawaban dan klasemen"><input type="checkbox" id="opt-auto" checked> Lanjut otomatis</label>
+    <span class="pill">⏱ ± 10 menit · 20 soal</span>
+    <span class="spacer"></span>
+    <button class="btn big" id="btn-start" disabled>Mulai! ▶</button>
+  </div>
+</section>
+
+<!-- INTRO SOAL -->
+<section class="screen" id="intro">
+  <div class="bonus-badge">⭐ SOAL BONUS · POIN ×2 ⭐</div>
+  <div class="num" id="intro-num">Soal 1</div>
+  <div class="progress-dots" id="intro-dots"></div>
+</section>
+
+<!-- SOAL / JAWABAN -->
+<section class="screen" id="question">
+  <div class="q-top">
+    <span class="pill" id="q-progress">Soal 1/20</span>
+    <span class="pill" id="q-pin">PIN ······</span>
+    <span class="spacer"></span>
+    <button class="btn ghost" id="btn-skip">Selesai ⏭</button>
+    <button class="btn" id="btn-next" style="display:none">Lanjut ▶</button>
+  </div>
+  <div class="q-main">
+    <div class="q-card">
+      <div class="bonus-badge bonus-tag" id="q-bonus" style="display:none">⭐ POIN ×2</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-img" id="q-img" style="display:none"></div>
+    </div>
+    <div class="q-side">
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle class="bar" id="timer-bar" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+        <div class="val" id="timer-val">20</div>
+      </div>
+      <div class="answers-count" id="answers-count"><b id="ans-n">0</b><span>jawaban</span></div>
+    </div>
+  </div>
+  <div class="explain" id="explain">
+    <div class="mascot-wrap" id="explain-mascot"></div>
+    <div class="x-text" id="x-text"></div>
+  </div>
+  <div class="teams-judge" id="teams-judge"><span class="lab">Tim yang menjawab benar:</span></div>
+  <div class="opts" id="opts"></div>
+</section>
+
+<!-- KLASEMEN -->
+<section class="screen" id="board">
+  <h2>🏁 Klasemen Sementara</h2>
+  <div class="board-note" id="board-note"></div>
+  <div class="board-list" id="board-list"></div>
+  <button class="btn" id="btn-board-next">Soal berikutnya ▶</button>
+</section>
+
+<!-- PODIUM -->
+<section class="screen" id="podium">
+  <h2 id="podium-title">🏆 Juara!</h2>
+  <div class="podium">
+    <div class="pod p2" id="pod2"><div class="who"></div><div class="block">2</div></div>
+    <div class="pod p1" id="pod1"><div class="who"></div><div class="block">1</div></div>
+    <div class="pod p3" id="pod3"><div class="who"></div><div class="block">3</div></div>
+  </div>
+  <div class="rest-list" id="rest-list"></div>
+  <div class="final-actions">
+    <button class="btn" id="btn-csv">⬇ Unduh hasil (CSV)</button>
+    <button class="btn ghost" id="btn-again">↻ Main lagi</button>
+    <a class="btn ghost" href="index.html" style="text-decoration:none">⌂ Pilih game lain</a>
+  </div>
+</section>
+
+<script src="assets/vendor/peerjs.min.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/turn-config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="data/bab1.js"></script>
+<script src="data/bab2.js"></script>
+<script src="data/bab3.js"></script>
+<script src="data/bab4.js"></script>
+<script src="data/bab5.js"></script>
+<script src="assets/js/host.js"></script>
+</body>
+</html>

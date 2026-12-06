@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Seru IPAS Kelas 4 SD</title>
+<meta name="description" content="Lima game kuis interaktif IPAS Kelas 4 SD (Bab 1–5). Guru menayangkan soal, siswa menjawab lewat HP.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="home">
+<div id="deco"></div>
+<div class="wrap">
+  <header class="home-hero">
+    <h1>Kuis Seru IPAS Kelas 4 🎮</h1>
+    <p>Lima game kuis seru untuk Bab 1–5 semester 1. Guru menayangkan soal di proyektor, siswa menjawab dari HP. Yang cepat dan tepat menang!</p>
+    <div class="home-join">
+      <a class="btn big" href="play.html" style="text-decoration:none;background:#fff">📱 Saya siswa: Gabung</a>
+    </div>
+  </header>
+
+  <section class="games" id="games"></section>
+
+  <section class="howto">
+    <div class="cols">
+      <div>
+        <h3>👩‍🏫 Untuk guru</h3>
+        <ol>
+          <li>Buka halaman ini di laptop yang tersambung ke proyektor.</li>
+          <li>Pilih bab, lalu klik <b>Mulai sebagai guru</b>.</li>
+          <li>Tunjukkan QR code dan PIN di layar kepada siswa.</li>
+          <li>Setelah nama siswa muncul, klik <b>Mulai!</b></li>
+          <li>Di akhir permainan, unduh hasilnya dalam format CSV (bisa dibuka di Excel).</li>
+        </ol>
+        <p style="font-weight:700;margin-bottom:0">Tidak ada HP atau internet? Centang <b>Mode Tim</b>: kelas dibagi beberapa tim, lalu guru menandai tim yang menjawab benar.</p>
+      </div>
+      <div>
+        <h3>🧑‍🎓 Untuk siswa</h3>
+        <ol>
+          <li>Pindai QR code di layar, atau buka <b>play.html</b> di situs ini.</li>
+          <li>Ketik PIN 6 angka, nama panggilan, dan pilih avatar.</li>
+          <li>Pilih jawaban secepat mungkin. Makin cepat, makin besar poinnya (500–1.000).</li>
+          <li>Jawab benar berturut-turut untuk bonus 🔥. Tiga soal terakhir bernilai <b>×2</b>!</li>
+        </ol>
+        <p style="font-weight:700;margin-bottom:0">Tombol pintas di layar guru: <b>Spasi</b> = lanjut, <b>F</b> = layar penuh, <b>M</b> = suara.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/js/art.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="data/bab1.js"></script>
+<script src="data/bab2.js"></script>
+<script src="data/bab3.js"></script>
+<script src="data/bab4.js"></script>
+<script src="data/bab5.js"></script>
+<script>
+  document.body.dataset.theme = "indra";
+  document.getElementById("deco").innerHTML = ART.deco("indra");
+  const order = ["bab1", "bab2", "bab3", "bab4", "bab5"];
+  document.getElementById("games").innerHTML = order.map(id => {
+    const g = GAMES[id];
+    const mins = Math.round(g.questions.reduce((s, q) => s + (q.t || 20) + 12, 0) / 60);
+    return `<article class="game-card ${g.theme}">
+      <div class="gm mascot-wrap">${ART.mascot(g.mascot, "idle")}</div>
+      <div class="bab">${g.subtitle.split("·")[0]}</div>
+      <h2>${g.title}</h2>
+      <div class="meta">${g.subtitle.split("·")[1]}</div>
+      <div class="meta">❓ ${g.questions.length} soal · ⏱ ± ${mins} menit · ⭐ 3 soal bonus</div>
+      <a class="btn" href="host.html?g=${id}">Mulai sebagai guru ▶</a>
+    </article>`;
+  }).join("");
+</script>
+</body>
+</html>

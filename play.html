@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#3a1078">
+<title>Gabung Kuis IPAS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="player">
+<div id="deco"></div>
+
+<!-- Gabung -->
+<section class="screen active" id="p-join">
+  <div class="p-card">
+    <h1>🎮 Gabung Kuis</h1>
+    <div style="font-weight:800;color:var(--muted)">IPAS Kelas 4 SD</div>
+    <label for="in-pin">PIN permainan</label>
+    <input class="p-input pin" id="in-pin" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+    <label for="in-name">Nama panggilan</label>
+    <input class="p-input" id="in-name" maxlength="16" placeholder="Nama kamu" autocomplete="off">
+    <label>Pilih avatar</label>
+    <div class="avatar-pick" id="avatars"></div>
+    <button class="btn big" id="btn-join">Masuk! 🚀</button>
+    <div class="p-err" id="join-err"></div>
+  </div>
+</section>
+
+<!-- Menghubungkan -->
+<section class="screen" id="p-connect">
+  <div class="spinner"></div>
+  <div class="p-big">Menghubungkan…</div>
+  <div class="p-sub" id="connect-sub">Pastikan PIN sama dengan di layar guru</div>
+</section>
+
+<!-- Menunggu -->
+<section class="screen" id="p-wait">
+  <div class="p-me" id="me-1"></div>
+  <div class="p-mascot mascot-wrap" id="wait-mascot"></div>
+  <div class="p-big" id="wait-text">Kamu sudah masuk! 🎉</div>
+  <div class="p-sub" id="wait-sub">Lihat namamu di layar. Tunggu guru memulai permainan.</div>
+  <div class="pill" id="wait-score" style="display:none"></div>
+</section>
+
+<!-- Menjawab -->
+<section class="screen" id="p-answer">
+  <div class="p-q-head"><span class="pill" id="pa-num">1/20</span><span class="pill" id="pa-bonus" style="display:none;background:#ffcc00;color:#1d1433">⭐ ×2</span><span class="p-timer" id="pa-timer">20</span></div>
+  <div class="p-q-text" id="pa-text"></div>
+  <div class="p-opts" id="pa-opts"></div>
+</section>
+
+<!-- Terkunci -->
+<section class="screen" id="p-locked">
+  <div class="spinner"></div>
+  <div class="p-big">Jawaban terkunci! 🔒</div>
+  <div class="p-sub">Siapa paling cepat? Tunggu waktu habis…</div>
+</section>
+
+<!-- Hasil per soal -->
+<section class="screen" id="p-result">
+  <div class="p-mascot" id="res-mascot"></div>
+  <div class="verdict" id="res-verdict">Benar!</div>
+  <div class="pts" id="res-pts">+950</div>
+  <div class="p-sub" id="res-streak"></div>
+  <div class="x" id="res-x"></div>
+  <div class="p-me" id="res-rank"></div>
+</section>
+
+<!-- Akhir -->
+<section class="screen" id="p-end">
+  <div class="p-av-xl" id="end-av">🏆</div>
+  <div class="p-big" id="end-rank">Peringkat 1</div>
+  <div class="p-sub" id="end-score"></div>
+  <div class="p-sub" id="end-msg"></div>
+</section>
+
+<!-- Dikeluarkan -->
+<section class="screen" id="p-kicked">
+  <div class="p-big">Kamu dikeluarkan dari permainan.</div>
+  <button class="btn" onclick="location.reload()">Gabung lagi</button>
+</section>
+
+<script src="assets/vendor/peerjs.min.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/turn-config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/player.js"></script>
+</body>
+</html>
